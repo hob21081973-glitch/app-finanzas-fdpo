@@ -78,31 +78,36 @@
         </div>
     </header>
 
-    <!-- Navegación por 5 Pestañas -->
+    <!-- Navegación por 6 Pestañas -->
     <div class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="flex space-x-2 sm:space-x-4 overflow-x-auto py-2.5" aria-label="Pestañas principales">
-                <button id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap bg-brand-600 text-white shadow-sm">
+            <nav class="flex space-x-2 sm:space-x-3 overflow-x-auto py-2.5" aria-label="Pestañas principales">
+                <button id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap bg-brand-600 text-white shadow-sm">
                     <i class="ph-bold ph-squares-four text-lg"></i>
                     <span>1. Dashboard</span>
                 </button>
-                <button id="tab-btn-nuevo" onclick="switchTab('nuevo')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button id="tab-btn-nuevo" onclick="switchTab('nuevo')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     <i class="ph-bold ph-plus-circle text-lg"></i>
                     <span>2. Nuevo Movimiento</span>
                 </button>
-                <button id="tab-btn-historial" onclick="switchTab('historial')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button id="tab-btn-historial" onclick="switchTab('historial')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     <i class="ph-bold ph-list-dashes text-lg"></i>
                     <span>3. Historial de Movimientos</span>
                     <span id="badge-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
                 </button>
-                <button id="tab-btn-resumen" onclick="switchTab('resumen')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button id="tab-btn-resumen" onclick="switchTab('resumen')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     <i class="ph-bold ph-chart-bar text-lg"></i>
                     <span>4. Resúmenes Mensuales</span>
                 </button>
-                <button id="tab-btn-bienes" onclick="switchTab('bienes')" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                <button id="tab-btn-bienes" onclick="switchTab('bienes')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
                     <i class="ph-bold ph-desktop-tower text-lg"></i>
                     <span>5. Inventario y Bienes</span>
                     <span id="badge-assets-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
+                </button>
+                <button id="tab-btn-materiales" onclick="switchTab('materiales')" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all whitespace-nowrap">
+                    <i class="ph-bold ph-bricks text-lg"></i>
+                    <span>6. Ingresos de Material</span>
+                    <span id="badge-materials-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
                 </button>
             </nav>
         </div>
@@ -306,7 +311,7 @@
                     <input type="hidden" id="edit-id" value="">
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <!-- Fecha del Movimiento (Calendario Nativo Restaurado) -->
+                        <!-- Fecha del Movimiento -->
                         <div>
                             <label for="input-fecha" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                                 Fecha del Movimiento <span class="text-red-500">*</span>
@@ -487,7 +492,7 @@
                 <div class="p-5 border-b border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-900">Resúmenes Mensuales (Enero – Diciembre)</h2>
-                        <p class="text-xs text-slate-500">Saldos acumulados independientes de Efectivo Libre (Caja Chica y Bancos) y Fondos Asignados.</p>
+                        <p class="text-xs text-slate-500">Saldos acumulados independientes de Efectivo Libre (Caja Chica y Bancos), Fondos Asignados y Materiales.</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3">
@@ -548,7 +553,7 @@
                         <span>Resumen Anual por Fondo / Asignación (<span id="summary-fund-year-label"></span>)</span>
                     </h3>
                     <div class="overflow-x-auto rounded-xl border border-slate-200">
-                        <table class="w-full text-left border-collapse">
+                        <table id="summary-funds-table" class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-800 text-white text-[11px] font-bold uppercase tracking-wider">
                                     <th class="py-2.5 px-4">Fondo / Asignación</th>
@@ -561,6 +566,35 @@
                             <tbody id="summary-funds-body" class="divide-y divide-slate-200 text-xs sm:text-sm">
                                 <!-- Filas de resumen por fondo generadas dinámicamente -->
                             </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reporte Acumulado de Ingresos de Material (Donaciones en Especie) -->
+                <div class="p-5 border-t border-slate-200 bg-slate-50/40">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                            <i class="ph-duotone ph-bricks text-lg text-amber-600"></i>
+                            <span>Acumulado de Ingresos de Material (<span id="summary-mat-year-label"></span>)</span>
+                        </h3>
+                        <span class="text-[11px] font-semibold text-slate-500">Aportaciones en especie valorizadas (no afectan efectivo de Caja/Banco)</span>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                        <table id="summary-materials-table" class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-800 text-white text-[11px] font-bold uppercase tracking-wider">
+                                    <th class="py-2.5 px-4">Proyecto / Fondo Destino</th>
+                                    <th class="py-2.5 px-4 text-center">Entregas en el Año</th>
+                                    <th class="py-2.5 px-4 text-right">Valorizado Año (<span id="summary-mat-col-year"></span>)</th>
+                                    <th class="py-2.5 px-4 text-right bg-amber-900/50 text-amber-200">Acumulado Histórico Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summary-materials-body" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                                <!-- Filas acumuladas de material generadas dinámicamente -->
+                            </tbody>
+                            <tfoot id="summary-materials-foot" class="bg-slate-100 font-extrabold text-slate-900 border-t-2 border-slate-300 text-xs sm:text-sm">
+                                <!-- Totales de material generados dinámicamente -->
+                            </tfoot>
                         </table>
                     </div>
                 </div>
@@ -630,7 +664,7 @@
                         <input type="hidden" id="asset-edit-id" value="">
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Fecha (Calendario Nativo Restaurado) -->
+                            <!-- Fecha -->
                             <div>
                                 <label for="asset-fecha" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
                                     Fecha <span class="text-red-500">*</span>
@@ -812,6 +846,235 @@
             </div>
         </section>
 
+        <!-- ===================================================================== -->
+        <!-- PESTAÑA 6: INGRESOS DE MATERIAL (DONACIONES EN ESPECIE)               -->
+        <!-- ===================================================================== -->
+        <section id="panel-materiales" class="tab-panel hidden space-y-6">
+
+            <!-- Tarjetas Resumen de Ingresos de Material -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Total Valorizado en Materiales -->
+                <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white rounded-2xl p-5 shadow-md flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-200 block mb-1">Total Valorizado en Materiales</span>
+                        <span id="mat-card-total-valor" class="text-2xl sm:text-3xl font-extrabold tracking-tight">L. 0.00</span>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
+                        <i class="ph-duotone ph-bricks text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Total Entregas Registradas -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Entregas de Material</span>
+                        <span id="mat-card-entregas" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</span>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 shrink-0">
+                        <i class="ph-duotone ph-truck text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Donantes Únicos -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-1">Donantes Registrados</span>
+                        <span id="mat-card-donantes" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</span>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+                        <i class="ph-duotone ph-hand-heart text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Principal: Formulario de Ingreso de Material (5 cols) + Historial (7 cols) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Formulario de Ingreso de Material (5 cols) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-duotone ph-package text-2xl text-amber-600"></i>
+                            <div>
+                                <h2 id="mat-form-title" class="text-base font-bold text-slate-900">Registrar Ingreso de Material</h2>
+                                <p class="text-[11px] text-slate-500">Solo ingresos en especie • Textos en MAYÚSCULAS.</p>
+                            </div>
+                        </div>
+                        <span id="mat-edit-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                            EDITANDO
+                        </span>
+                    </div>
+
+                    <form id="material-form" class="p-5 space-y-4" novalidate>
+                        <input type="hidden" id="mat-edit-id" value="">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Fecha -->
+                            <div>
+                                <label for="mat-fecha" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                    Fecha <span class="text-red-500">*</span>
+                                </label>
+                                <input type="date" id="mat-fecha" required
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+
+                            <!-- Proyecto / Fondo Destino -->
+                            <div>
+                                <label for="mat-fondo" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                    Proyecto / Fondo <span class="text-red-500">*</span>
+                                </label>
+                                <select id="mat-fondo" required
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <!-- Opciones generadas dinámicamente -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Detalle de Material -->
+                        <div>
+                            <label for="mat-detalle" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                Detalle de Material <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="mat-detalle" required placeholder="EJ: CEMENTO GRIS 42.5 KG, VARILLA 3/8, LÁMINAS..."
+                                class="force-uppercase w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+
+                        <!-- Cantidad + Unidad de Medida -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="mat-cantidad" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                    Cantidad <span class="text-red-500">*</span>
+                                </label>
+                                <input type="number" id="mat-cantidad" min="0.01" step="any" placeholder="0" required
+                                    oninput="calculateMaterialTotal()"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+
+                            <div>
+                                <label for="mat-unidad" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                    Unidad de Medida <span class="text-red-500">*</span>
+                                </label>
+                                <select id="mat-unidad" required
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                    <option value="UNIDADES">UNIDADES</option>
+                                    <option value="BOLSAS">BOLSAS</option>
+                                    <option value="CAJAS">CAJAS</option>
+                                    <option value="LIBRAS">LIBRAS</option>
+                                    <option value="QUINTALES">QUINTALES</option>
+                                    <option value="METROS">METROS</option>
+                                    <option value="METROS CÚBICOS">METROS CÚBICOS</option>
+                                    <option value="GALONES">GALONES</option>
+                                    <option value="VARILLAS">VARILLAS</option>
+                                    <option value="LÁMINAS">LÁMINAS</option>
+                                    <option value="PAQUETES">PAQUETES</option>
+                                    <option value="GLOBAL / LOTE">GLOBAL / LOTE</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Valor Estimado Unitario + Total Calculado (Cantidad x Valor Estimado) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="mat-valor-unitario" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                    Valor Estimado Unit. <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative flex items-center">
+                                    <span class="absolute left-3 text-xs font-extrabold text-slate-500 select-none">L.</span>
+                                    <input type="text" id="mat-valor-unitario" inputmode="decimal" placeholder="0.00" required autocomplete="off"
+                                        class="w-full rounded-xl border border-slate-300 pl-8 pr-3 py-2 text-right text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mat-total" class="block text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">
+                                    Total (Cant. × Val. Est.)
+                                </label>
+                                <input type="text" id="mat-total" readonly value="L. 0.00"
+                                    class="w-full rounded-xl border border-emerald-300 bg-emerald-50/80 px-3 py-2 text-right text-sm font-extrabold text-emerald-900 focus:outline-none select-all">
+                            </div>
+                        </div>
+
+                        <!-- Nombre del Donante -->
+                        <div>
+                            <label for="mat-donante" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                Nombre del Donante <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="mat-donante" required placeholder="EJ: FERRETERÍA EL PROGRESO / JUAN PÉREZ"
+                                class="force-uppercase w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="pt-1 flex flex-col sm:flex-row items-center justify-end gap-2.5">
+                            <button type="button" id="btn-cancel-mat-edit" onclick="cancelMaterialEdit()" class="hidden w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                                Cancelar
+                            </button>
+                            <button type="submit" id="btn-submit-mat" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-floppy-disk text-base"></i>
+                                <span id="btn-submit-mat-text">Guardar Ingreso de Material</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Historial de Ingresos de Material (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-5 border-b border-slate-200 bg-slate-50/70 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900">Historial de Materiales Recibidos</h2>
+                                <p class="text-xs text-slate-500">Registro cronológico de donaciones e ingresos de material.</p>
+                            </div>
+                            <button onclick="exportMaterialsToPDF()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-2xs transition-colors self-start sm:self-auto">
+                                <i class="ph-bold ph-file-pdf text-base"></i>
+                                <span>Reporte Material PDF</span>
+                            </button>
+                        </div>
+
+                        <!-- Filtros de Materiales -->
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+                            <select id="mat-filter-fondo" onchange="renderMaterials()" class="w-full sm:w-56 max-w-full truncate rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                                <option value="TODOS">PROYECTO / FONDO: TODOS</option>
+                            </select>
+
+                            <div class="relative flex-grow">
+                                <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="mat-filter-search" placeholder="FILTRAR POR MATERIAL O DONANTE..." oninput="this.value = this.value.toUpperCase(); renderMaterials();"
+                                    class="force-uppercase w-full rounded-xl border border-slate-300 pl-8 pr-3 py-1.5 text-xs font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100/80 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
+                                    <th class="py-3 px-3.5">Fecha</th>
+                                    <th class="py-3 px-3.5">Material / Cantidad</th>
+                                    <th class="py-3 px-3.5">Donante / Proyecto</th>
+                                    <th class="py-3 px-3.5 text-right">Val. Unit.</th>
+                                    <th class="py-3 px-3.5 text-right">Total</th>
+                                    <th class="py-3 px-3.5 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="materials-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <!-- Filas de materiales generadas dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Estado vacío de Materiales -->
+                    <div id="materials-empty-state" class="hidden py-12 px-4 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2.5">
+                            <i class="ph-duotone ph-bricks text-2xl"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-800">Sin ingresos de material registrados</h3>
+                        <p class="text-xs text-slate-500 mt-1">Usa el formulario de la izquierda para registrar donaciones o entradas de material.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- Pie de Página -->
@@ -894,10 +1157,12 @@
         const STORAGE_KEY = 'finanzas_fdpo_movimientos_v1';
         const ASSETS_STORAGE_KEY = 'finanzas_fdpo_bienes_v1';
         const FUNDS_STORAGE_KEY = 'finanzas_fdpo_fondos_v1';
+        const MATERIALS_STORAGE_KEY = 'finanzas_fdpo_materiales_v1';
 
-        // Estado global de movimientos, bienes y fondos
+        // Estado global de movimientos, bienes, fondos y materiales
         let movements = [];
         let assets = [];
+        let materials = [];
         let funds = ['APORTACIONES', 'PROYECTO'];
 
         // Nombres de los 12 meses en español
@@ -914,6 +1179,7 @@
             loadFunds();
             loadMovements();
             loadAssets();
+            loadMaterials();
 
             // Poblar selectores de fondos
             populateFundSelectors();
@@ -924,6 +1190,7 @@
             // Configurar eventos de entrada (Mayúsculas y formato moneda L.)
             setupFormInputs();
             setupAssetFormInputs();
+            setupMaterialFormInputs();
 
             // Renderizar vistas iniciales
             refreshAllViews();
@@ -1017,6 +1284,35 @@
             localStorage.setItem(ASSETS_STORAGE_KEY, JSON.stringify(assets));
         }
 
+        function loadMaterials() {
+            try {
+                const raw = localStorage.getItem(MATERIALS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        materials = parsed.map(mat => {
+                            const cant = Number(mat.cantidad) || 0;
+                            const valUnit = Number(mat.valorUnitario) || 0;
+                            return {
+                                ...mat,
+                                fondo: (mat.fondo || 'PROYECTO').toUpperCase(),
+                                unidad: (mat.unidad || 'UNIDADES').toUpperCase(),
+                                cantidad: cant,
+                                valorUnitario: valUnit,
+                                total: Number(mat.total) || (cant * valUnit)
+                            };
+                        });
+                    }
+                }
+            } catch (e) {
+                console.error('Error cargando materiales:', e);
+            }
+        }
+
+        function saveMaterials() {
+            localStorage.setItem(MATERIALS_STORAGE_KEY, JSON.stringify(materials));
+        }
+
         // -------------------------------------------------------------------------
         // GESTIÓN DE FONDOS / ASIGNACIONES
         // -------------------------------------------------------------------------
@@ -1024,10 +1320,14 @@
             const inputFondo = document.getElementById('input-fondo');
             const filterFondo = document.getElementById('filter-fondo');
             const assetFondo = document.getElementById('asset-finance-fondo');
+            const matFondo = document.getElementById('mat-fondo');
+            const matFilterFondo = document.getElementById('mat-filter-fondo');
 
             const prevInput = inputFondo ? inputFondo.value : '';
             const prevFilter = filterFondo ? filterFondo.value : 'TODOS';
             const prevAsset = assetFondo ? assetFondo.value : '';
+            const prevMat = matFondo ? matFondo.value : '';
+            const prevMatFilter = matFilterFondo ? matFilterFondo.value : 'TODOS';
 
             if (inputFondo) {
                 inputFondo.innerHTML = '';
@@ -1077,6 +1377,42 @@
                 assetFondo.appendChild(optNinguno);
 
                 if (prevAsset) assetFondo.value = prevAsset;
+            }
+
+            if (matFondo) {
+                matFondo.innerHTML = '';
+                funds.forEach(f => {
+                    const opt = document.createElement('option');
+                    opt.value = f;
+                    opt.textContent = f;
+                    matFondo.appendChild(opt);
+                });
+                const optGeneral = document.createElement('option');
+                optGeneral.value = 'GENERAL';
+                optGeneral.textContent = 'GENERAL (SIN PROYECTO)';
+                matFondo.appendChild(optGeneral);
+
+                if (prevMat && (funds.includes(prevMat) || prevMat === 'GENERAL')) {
+                    matFondo.value = prevMat;
+                } else if (funds.includes('PROYECTO')) {
+                    matFondo.value = 'PROYECTO';
+                }
+            }
+
+            if (matFilterFondo) {
+                matFilterFondo.innerHTML = '<option value="TODOS">PROYECTO / FONDO: TODOS</option>';
+                funds.forEach(f => {
+                    const opt = document.createElement('option');
+                    opt.value = f;
+                    opt.textContent = `PROYECTO: ${f}`;
+                    matFilterFondo.appendChild(opt);
+                });
+                const optGeneral = document.createElement('option');
+                optGeneral.value = 'GENERAL';
+                optGeneral.textContent = 'PROYECTO: GENERAL';
+                matFilterFondo.appendChild(optGeneral);
+
+                if (prevMatFilter) matFilterFondo.value = prevMatFilter;
             }
 
             updateFundImpactHint();
@@ -1169,8 +1505,14 @@
                         m.fondo = newName;
                     }
                 });
+                materials.forEach(mat => {
+                    if ((mat.fondo || '').toUpperCase() === oldName) {
+                        mat.fondo = newName;
+                    }
+                });
                 saveFunds();
                 saveMovements();
+                saveMaterials();
                 populateFundSelectors();
                 const inputFondo = document.getElementById('input-fondo');
                 if (inputFondo) inputFondo.value = newName;
@@ -1194,8 +1536,10 @@
             const today = getTodayISO();
             const inputFecha = document.getElementById('input-fecha');
             const assetFecha = document.getElementById('asset-fecha');
+            const matFecha = document.getElementById('mat-fecha');
             if (inputFecha && !inputFecha.value) inputFecha.value = today;
             if (assetFecha && !assetFecha.value) assetFecha.value = today;
+            if (matFecha && !matFecha.value) matFecha.value = today;
         }
 
         function formatDateDisplay(isoDate) {
@@ -1230,7 +1574,7 @@
             return isNaN(val) ? 0 : val;
         }
 
-        function attachCurrencyMask(inputEl) {
+        function attachCurrencyMask(inputEl, onChangeCallback = null) {
             if (!inputEl) return;
             inputEl.addEventListener('input', () => {
                 let raw = inputEl.value.replace(/[^0-9.]/g, '');
@@ -1243,10 +1587,12 @@
                 }
                 const intPart = parts[0] ? Number(parts[0]).toLocaleString('en-US') : '';
                 inputEl.value = parts.length > 1 ? `${intPart}.${parts[1].slice(0, 2)}` : intPart;
+                if (typeof onChangeCallback === 'function') onChangeCallback();
             });
             inputEl.addEventListener('blur', () => {
                 const val = parseCurrencyInput(inputEl.value);
                 if (val > 0) inputEl.value = formatNumberInput(val);
+                if (typeof onChangeCallback === 'function') onChangeCallback();
             });
         }
 
@@ -1291,6 +1637,29 @@
 
             if (form) {
                 form.addEventListener('submit', handleAssetFormSubmit);
+            }
+        }
+
+        function setupMaterialFormInputs() {
+            const form = document.getElementById('material-form');
+            const detalleInput = document.getElementById('mat-detalle');
+            const donanteInput = document.getElementById('mat-donante');
+            const valUnitInput = document.getElementById('mat-valor-unitario');
+
+            if (detalleInput) {
+                detalleInput.addEventListener('input', () => {
+                    detalleInput.value = detalleInput.value.toUpperCase();
+                });
+            }
+            if (donanteInput) {
+                donanteInput.addEventListener('input', () => {
+                    donanteInput.value = donanteInput.value.toUpperCase();
+                });
+            }
+            attachCurrencyMask(valUnitInput, calculateMaterialTotal);
+
+            if (form) {
+                form.addEventListener('submit', handleMaterialFormSubmit);
             }
         }
 
@@ -1434,14 +1803,17 @@
         function refreshAllViews() {
             const badgeCount = document.getElementById('badge-count');
             const badgeAssets = document.getElementById('badge-assets-count');
+            const badgeMaterials = document.getElementById('badge-materials-count');
             if (badgeCount) badgeCount.textContent = movements.length;
             if (badgeAssets) badgeAssets.textContent = assets.length;
+            if (badgeMaterials) badgeMaterials.textContent = materials.length;
 
             populateYearSelector();
             renderDashboard();
             renderHistory();
             renderSummary();
             renderAssets();
+            renderMaterials();
         }
 
         function renderDashboard() {
@@ -1571,6 +1943,12 @@
             movements.forEach(m => {
                 if (m.fecha && m.fecha.length >= 4) {
                     const y = parseInt(m.fecha.substring(0, 4), 10);
+                    if (!isNaN(y)) yearsSet.add(y);
+                }
+            });
+            materials.forEach(mat => {
+                if (mat.fecha && mat.fecha.length >= 4) {
+                    const y = parseInt(mat.fecha.substring(0, 4), 10);
                     if (!isNaN(y)) yearsSet.add(y);
                 }
             });
@@ -1718,6 +2096,69 @@
                     fundsBody.appendChild(tr);
                 });
             }
+
+            // Tabla Acumulada de Ingresos de Material en Resúmenes
+            const matBody = document.getElementById('summary-materials-body');
+            const matFoot = document.getElementById('summary-materials-foot');
+            const matYearLabel = document.getElementById('summary-mat-year-label');
+            const matColYear = document.getElementById('summary-mat-col-year');
+
+            if (matYearLabel) matYearLabel.textContent = selectedYear;
+            if (matColYear) matColYear.textContent = selectedYear;
+
+            if (matBody && matFoot) {
+                matBody.innerHTML = '';
+                const matProjectSet = new Set(funds);
+                materials.forEach(mat => {
+                    matProjectSet.add((mat.fondo || 'GENERAL').toUpperCase());
+                });
+
+                let grandEntregasAnio = 0;
+                let grandValorAnio = 0;
+                let grandHistorico = 0;
+
+                matProjectSet.forEach(pName => {
+                    let entregasAnio = 0;
+                    let valorAnio = 0;
+                    let valorHistorico = 0;
+
+                    materials.forEach(mat => {
+                        const f = (mat.fondo || 'GENERAL').toUpperCase();
+                        if (f === pName) {
+                            valorHistorico += (Number(mat.total) || 0);
+                            if (mat.fecha && parseInt(mat.fecha.substring(0, 4), 10) === selectedYear) {
+                                entregasAnio += 1;
+                                valorAnio += (Number(mat.total) || 0);
+                            }
+                        }
+                    });
+
+                    if (valorHistorico > 0 || funds.includes(pName)) {
+                        grandEntregasAnio += entregasAnio;
+                        grandValorAnio += valorAnio;
+                        grandHistorico += valorHistorico;
+
+                        const tr = document.createElement('tr');
+                        tr.className = 'hover:bg-slate-50';
+                        tr.innerHTML = `
+                            <td class="py-2.5 px-4 font-bold text-slate-800">${escapeHTML(pName)}</td>
+                            <td class="py-2.5 px-4 text-center font-bold text-slate-700">${entregasAnio}</td>
+                            <td class="py-2.5 px-4 text-right font-semibold text-amber-800">${formatCurrency(valorAnio)}</td>
+                            <td class="py-2.5 px-4 text-right font-extrabold text-amber-950 bg-amber-50/40">${formatCurrency(valorHistorico)}</td>
+                        `;
+                        matBody.appendChild(tr);
+                    }
+                });
+
+                matFoot.innerHTML = `
+                    <tr>
+                        <td class="py-2.5 px-4">TOTAL MATERIALES VALORIZADOS</td>
+                        <td class="py-2.5 px-4 text-center">${grandEntregasAnio}</td>
+                        <td class="py-2.5 px-4 text-right text-amber-900">${formatCurrency(grandValorAnio)}</td>
+                        <td class="py-2.5 px-4 text-right text-amber-950">${formatCurrency(grandHistorico)}</td>
+                    </tr>
+                `;
+            }
         }
 
         async function exportSummaryToPDF() {
@@ -1737,11 +2178,37 @@
                 doc.text(`FINANZAS FDPO - RESUMEN MENSUAL ${selectedYear}`, 14, 11);
                 doc.setFont('helvetica', 'normal');
                 doc.setFontSize(9.5);
-                doc.text(`Saldos de Caja Chica, Bancos y Consolidado Anual • Emitido: ${fechaGen}`, 14, 18);
+                doc.text(`Saldos de Caja Chica, Bancos, Fondos y Materiales • Emitido: ${fechaGen}`, 14, 18);
 
                 doc.autoTable({
                     html: '#summary-table',
                     startY: 29,
+                    theme: 'grid',
+                    styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2 },
+                    headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
+                    footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold' }
+                });
+
+                let nextY = (doc.lastAutoTable?.finalY || 120) + 8;
+                doc.setTextColor(30, 41, 59);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text(`RESUMEN ANUAL POR FONDO / ASIGNACIÓN (${selectedYear})`, 14, nextY);
+
+                doc.autoTable({
+                    html: '#summary-funds-table',
+                    startY: nextY + 3,
+                    theme: 'grid',
+                    styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2 },
+                    headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' }
+                });
+
+                nextY = (doc.lastAutoTable?.finalY || 160) + 8;
+                doc.text(`ACUMULADO DE INGRESOS DE MATERIAL (${selectedYear})`, 14, nextY);
+
+                doc.autoTable({
+                    html: '#summary-materials-table',
+                    startY: nextY + 3,
                     theme: 'grid',
                     styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2 },
                     headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
@@ -2326,16 +2793,335 @@
         }
 
         // -------------------------------------------------------------------------
-        // RESPALDO Y RESTAURACIÓN JSON (INCLUYE MOVIMIENTOS Y BIENES)
+        // CRUD DE INGRESOS DE MATERIAL (DONACIONES EN ESPECIE)
+        // -------------------------------------------------------------------------
+        function calculateMaterialTotal() {
+            const cant = parseFloat(document.getElementById('mat-cantidad')?.value) || 0;
+            const valUnit = parseCurrencyInput(document.getElementById('mat-valor-unitario')?.value);
+            const total = cant * valUnit;
+            const totalEl = document.getElementById('mat-total');
+            if (totalEl) totalEl.value = formatCurrency(total);
+            return total;
+        }
+
+        function handleMaterialFormSubmit(e) {
+            e.preventDefault();
+
+            const editId = document.getElementById('mat-edit-id').value.trim();
+            const fecha = document.getElementById('mat-fecha').value;
+            const fondo = (document.getElementById('mat-fondo').value || 'GENERAL').toUpperCase();
+            const detalle = document.getElementById('mat-detalle').value.trim().toUpperCase();
+            const cantidad = parseFloat(document.getElementById('mat-cantidad').value) || 0;
+            const unidad = (document.getElementById('mat-unidad').value || 'UNIDADES').toUpperCase();
+            const valorUnitario = parseCurrencyInput(document.getElementById('mat-valor-unitario').value);
+            const donante = document.getElementById('mat-donante').value.trim().toUpperCase();
+            const total = cantidad * valorUnitario;
+
+            if (!fecha) {
+                showToast('Seleccione la fecha de ingreso del material.', 'error');
+                return;
+            }
+            if (!detalle) {
+                showToast('Ingrese el detalle del material.', 'error');
+                document.getElementById('mat-detalle').focus();
+                return;
+            }
+            if (cantidad <= 0) {
+                showToast('La cantidad debe ser mayor a 0.', 'error');
+                document.getElementById('mat-cantidad').focus();
+                return;
+            }
+            if (valorUnitario <= 0) {
+                showToast('El valor estimado unitario debe ser mayor a L. 0.00.', 'error');
+                document.getElementById('mat-valor-unitario').focus();
+                return;
+            }
+            if (!donante) {
+                showToast('Ingrese el nombre del donante.', 'error');
+                document.getElementById('mat-donante').focus();
+                return;
+            }
+
+            if (editId) {
+                const idx = materials.findIndex(mat => mat.id === editId);
+                if (idx !== -1) {
+                    materials[idx] = {
+                        ...materials[idx],
+                        fecha,
+                        fondo,
+                        detalle,
+                        cantidad,
+                        unidad,
+                        valorUnitario,
+                        total,
+                        donante,
+                        updatedAt: Date.now()
+                    };
+                    showToast('Ingreso de material actualizado correctamente.', 'success');
+                }
+                resetMaterialFormState();
+            } else {
+                materials.push({
+                    id: 'MAT-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase(),
+                    fecha,
+                    fondo,
+                    detalle,
+                    cantidad,
+                    unidad,
+                    valorUnitario,
+                    total,
+                    donante,
+                    createdAt: Date.now()
+                });
+                resetMaterialFormState();
+                showToast('Ingreso de material registrado correctamente.', 'success');
+            }
+
+            saveMaterials();
+            refreshAllViews();
+        }
+
+        function editMaterial(id) {
+            const item = materials.find(mat => mat.id === id);
+            if (!item) return;
+
+            document.getElementById('mat-edit-id').value = item.id;
+            document.getElementById('mat-fecha').value = item.fecha;
+            document.getElementById('mat-fondo').value = item.fondo || 'GENERAL';
+            document.getElementById('mat-detalle').value = item.detalle;
+            document.getElementById('mat-cantidad').value = item.cantidad;
+            document.getElementById('mat-unidad').value = item.unidad || 'UNIDADES';
+            document.getElementById('mat-valor-unitario').value = formatNumberInput(item.valorUnitario);
+            document.getElementById('mat-total').value = formatCurrency(item.total);
+            document.getElementById('mat-donante').value = item.donante;
+
+            document.getElementById('mat-form-title').textContent = 'Editar Ingreso de Material';
+            document.getElementById('mat-edit-badge').classList.remove('hidden');
+            document.getElementById('btn-cancel-mat-edit').classList.remove('hidden');
+            document.getElementById('btn-submit-mat-text').textContent = 'Actualizar Material';
+
+            document.getElementById('panel-materiales').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteMaterial(id) {
+            const item = materials.find(mat => mat.id === id);
+            if (!item) return;
+
+            openConfirmModal(
+                'Eliminar Ingreso de Material',
+                `¿Está seguro de eliminar "${item.detalle}" (${item.cantidad} ${item.unidad}) donado por ${item.donante}?`,
+                () => {
+                    materials = materials.filter(mat => mat.id !== id);
+                    if (document.getElementById('mat-edit-id').value === id) {
+                        resetMaterialFormState();
+                    }
+                    saveMaterials();
+                    refreshAllViews();
+                    showToast('Ingreso de material eliminado.', 'success');
+                }
+            );
+        }
+
+        function cancelMaterialEdit() {
+            resetMaterialFormState();
+            showToast('Edición cancelada.', 'info');
+        }
+
+        function resetMaterialFormState() {
+            document.getElementById('mat-edit-id').value = '';
+            document.getElementById('mat-fecha').value = getTodayISO();
+            if (funds.includes('PROYECTO')) {
+                document.getElementById('mat-fondo').value = 'PROYECTO';
+            } else if (funds.length > 0) {
+                document.getElementById('mat-fondo').value = funds[0];
+            }
+            document.getElementById('mat-detalle').value = '';
+            document.getElementById('mat-cantidad').value = '';
+            document.getElementById('mat-unidad').value = 'UNIDADES';
+            document.getElementById('mat-valor-unitario').value = '';
+            document.getElementById('mat-total').value = 'L. 0.00';
+            document.getElementById('mat-donante').value = '';
+
+            document.getElementById('mat-form-title').textContent = 'Registrar Ingreso de Material';
+            document.getElementById('mat-edit-badge').classList.add('hidden');
+            document.getElementById('btn-cancel-mat-edit').classList.add('hidden');
+            document.getElementById('btn-submit-mat-text').textContent = 'Guardar Ingreso de Material';
+        }
+
+        function getFilteredMaterials() {
+            const fondoFilter = document.getElementById('mat-filter-fondo')?.value || 'TODOS';
+            const search = (document.getElementById('mat-filter-search')?.value || '').trim().toUpperCase();
+
+            const sorted = [...materials].sort((a, b) => {
+                if (a.fecha !== b.fecha) return b.fecha.localeCompare(a.fecha);
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+
+            return sorted.filter(mat => {
+                const f = (mat.fondo || 'GENERAL').toUpperCase();
+                if (fondoFilter !== 'TODOS' && f !== fondoFilter) return false;
+                if (search && !mat.detalle.includes(search) && !mat.donante.includes(search)) return false;
+                return true;
+            });
+        }
+
+        function renderMaterials() {
+            const tbody = document.getElementById('materials-table-body');
+            const emptyState = document.getElementById('materials-empty-state');
+            if (!tbody) return;
+
+            let totalValorizado = 0;
+            const donorsSet = new Set();
+
+            materials.forEach(mat => {
+                totalValorizado += (Number(mat.total) || 0);
+                if (mat.donante) donorsSet.add(mat.donante.trim().toUpperCase());
+            });
+
+            document.getElementById('mat-card-total-valor').textContent = formatCurrency(totalValorizado);
+            document.getElementById('mat-card-entregas').textContent = materials.length;
+            document.getElementById('mat-card-donantes').textContent = donorsSet.size;
+
+            const filtered = getFilteredMaterials();
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(mat => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/90 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3 px-3.5 whitespace-nowrap text-xs font-semibold text-slate-600">
+                        ${formatDateDisplay(mat.fecha)}
+                    </td>
+                    <td class="py-3 px-3.5">
+                        <div class="font-bold text-slate-800 text-xs sm:text-sm">
+                            ${escapeHTML(mat.detalle)}
+                        </div>
+                        <div class="text-[11px] font-extrabold text-amber-800 mt-0.5">
+                            ${mat.cantidad} ${escapeHTML(mat.unidad || 'UNIDADES')}
+                        </div>
+                    </td>
+                    <td class="py-3 px-3.5">
+                        <div class="font-bold text-slate-700 text-xs">
+                            <i class="ph-fill ph-user text-slate-400"></i> ${escapeHTML(mat.donante)}
+                        </div>
+                        <span class="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                            ${escapeHTML(mat.fondo || 'GENERAL')}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3.5 whitespace-nowrap text-right text-xs font-semibold text-slate-600">
+                        ${formatCurrency(mat.valorUnitario)}
+                    </td>
+                    <td class="py-3 px-3.5 whitespace-nowrap text-right font-extrabold text-xs sm:text-sm text-emerald-700">
+                        ${formatCurrency(mat.total)}
+                    </td>
+                    <td class="py-3 px-3.5 whitespace-nowrap text-center">
+                        <div class="inline-flex items-center gap-1">
+                            <button onclick="editMaterial('${mat.id}')" title="Editar ingreso" class="p-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition-colors">
+                                <i class="ph-bold ph-pencil-simple"></i>
+                            </button>
+                            <button onclick="deleteMaterial('${mat.id}')" title="Eliminar ingreso" class="p-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition-colors">
+                                <i class="ph-bold ph-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function exportMaterialsToPDF() {
+            try {
+                const filtered = getFilteredMaterials();
+                if (filtered.length === 0) {
+                    showToast('No hay ingresos de material para exportar.', 'info');
+                    return;
+                }
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
+
+                const now = new Date();
+                const fechaGen = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+                const todayISO = now.toISOString().split('T')[0];
+
+                let totalValorizado = 0;
+                filtered.forEach(mat => { totalValorizado += (Number(mat.total) || 0); });
+
+                doc.setFillColor(12, 74, 110);
+                doc.rect(0, 0, 280, 26, 'F');
+                doc.setTextColor(255, 255, 255);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(18);
+                doc.text('FINANZAS FDPO', 14, 12);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(10);
+                doc.text('REPORTE DE INGRESOS DE MATERIAL (DONACIONES EN ESPECIE)', 14, 19);
+                doc.setFontSize(9);
+                doc.text(`Fecha de Emisión: ${fechaGen}`, 265, 12, { align: 'right' });
+                doc.text('Moneda: Lempiras (L.)', 265, 19, { align: 'right' });
+
+                doc.setTextColor(30, 41, 59);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9.5);
+                doc.text(`TOTAL VALORIZADO: ${formatCurrency(totalValorizado)}`, 14, 34);
+                doc.text(`CANTIDAD DE ENTREGAS: ${filtered.length}`, 120, 34);
+
+                const body = filtered.map(mat => [
+                    formatDateDisplay(mat.fecha),
+                    mat.fondo || 'GENERAL',
+                    mat.detalle,
+                    `${mat.cantidad} ${mat.unidad || 'UNIDADES'}`,
+                    formatCurrency(mat.valorUnitario),
+                    formatCurrency(mat.total),
+                    mat.donante
+                ]);
+
+                doc.autoTable({
+                    startY: 39,
+                    head: [['FECHA', 'PROYECTO / FONDO', 'DETALLE DE MATERIAL', 'CANTIDAD', 'VAL. UNIT.', 'TOTAL (L.)', 'DONANTE']],
+                    body: body,
+                    theme: 'grid',
+                    styles: { font: 'helvetica', fontSize: 8, cellPadding: 2.5 },
+                    headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
+                    columnStyles: {
+                        0: { cellWidth: 22 },
+                        1: { cellWidth: 36 },
+                        2: { cellWidth: 62, fontStyle: 'bold' },
+                        3: { cellWidth: 28, halign: 'center' },
+                        4: { cellWidth: 26, halign: 'right' },
+                        5: { cellWidth: 28, halign: 'right', fontStyle: 'bold' },
+                        6: { cellWidth: 'auto' }
+                    }
+                });
+
+                const fileName = `Finanzas_FDPO_Ingresos_Material_${todayISO}.pdf`;
+                doc.save(fileName);
+                showToast('Reporte de Materiales PDF descargado correctamente.', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Error al generar el PDF de materiales.', 'error');
+            }
+        }
+
+        // -------------------------------------------------------------------------
+        // RESPALDO Y RESTAURACIÓN JSON (MOVIMIENTOS, BIENES Y MATERIALES)
         // -------------------------------------------------------------------------
         function exportBackupJSON() {
             const payload = {
-                version: 3,
+                version: 4,
                 app: 'Finanzas FDPO',
                 exportedAt: new Date().toISOString(),
                 funds: funds,
                 movements: movements,
-                assets: assets
+                assets: assets,
+                materials: materials
             };
             const dataStr = JSON.stringify(payload, null, 2);
             const blob = new Blob([dataStr], { type: 'application/json' });
@@ -2348,7 +3134,7 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('Respaldo JSON descargado (Caja, Bancos e Inventario).', 'success');
+            showToast('Respaldo JSON descargado (Caja, Bancos, Bienes y Materiales).', 'success');
         }
 
         function importBackupJSON(event) {
@@ -2401,9 +3187,29 @@
                         saveAssets();
                     }
 
+                    if (Array.isArray(imported.materials)) {
+                        materials = imported.materials.map(mat => {
+                            const cant = Number(mat.cantidad) || 0;
+                            const valUnit = Number(mat.valorUnitario) || 0;
+                            return {
+                                id: mat.id || ('MAT-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6)),
+                                fecha: mat.fecha || getTodayISO(),
+                                fondo: (mat.fondo || 'PROYECTO').toUpperCase(),
+                                detalle: (mat.detalle || '').toUpperCase(),
+                                cantidad: cant,
+                                unidad: (mat.unidad || 'UNIDADES').toUpperCase(),
+                                valorUnitario: valUnit,
+                                total: Number(mat.total) || (cant * valUnit),
+                                donante: (mat.donante || '').toUpperCase(),
+                                createdAt: mat.createdAt || Date.now()
+                            };
+                        });
+                        saveMaterials();
+                    }
+
                     saveMovements();
                     refreshAllViews();
-                    showToast(`Restaurados ${movements.length} movimientos y ${assets.length} bienes.`, 'success');
+                    showToast(`Restaurados ${movements.length} movimientos, ${assets.length} bienes y ${materials.length} materiales.`, 'success');
                 } catch (err) {
                     showToast('El archivo seleccionado no es un respaldo válido.', 'error');
                 }
