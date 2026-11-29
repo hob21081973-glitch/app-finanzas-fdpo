@@ -78,7 +78,7 @@
         </div>
     </header>
 
-    <!-- Navegación por 4 Pestañas -->
+    <!-- Navegación por 5 Pestañas -->
     <div class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav class="flex space-x-2 sm:space-x-4 overflow-x-auto py-2.5" aria-label="Pestañas principales">
@@ -138,7 +138,7 @@
                     </div>
                 </div>
 
-                <!-- Grid Unificado y Compacto de Saldos (Caja, Banco, Aportaciones, Proyectos y Total Consolidado) -->
+                <!-- Grid Unificado y Compacto de Saldos -->
                 <div id="dash-unified-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                     <!-- Saldo Caja Chica (Libre) -->
                     <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3.5 flex items-center justify-between">
@@ -306,23 +306,13 @@
                     <input type="hidden" id="edit-id" value="">
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <!-- Fecha del Movimiento (Selector Adaptable Día / Mes / Año) -->
+                        <!-- Fecha del Movimiento (Calendario Nativo Restaurado) -->
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            <label for="input-fecha" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                                 Fecha del Movimiento <span class="text-red-500">*</span>
                             </label>
-                            <input type="hidden" id="input-fecha" required>
-                            <div class="grid grid-cols-12 gap-1.5">
-                                <select id="input-fecha-dia" aria-label="Día" onchange="syncDateSelects('input-fecha')"
-                                    class="col-span-3 w-full rounded-xl border border-slate-300 px-2 py-2.5 text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                </select>
-                                <select id="input-fecha-mes" aria-label="Mes" onchange="syncDateSelects('input-fecha')"
-                                    class="col-span-5 w-full rounded-xl border border-slate-300 px-2 py-2.5 text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                </select>
-                                <select id="input-fecha-anio" aria-label="Año" onchange="syncDateSelects('input-fecha')"
-                                    class="col-span-4 w-full rounded-xl border border-slate-300 px-2 py-2.5 text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                </select>
-                            </div>
+                            <input type="date" id="input-fecha" required
+                                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-shadow">
                         </div>
 
                         <!-- Tipo de Movimiento (INGRESO / EGRESO) -->
@@ -489,7 +479,7 @@
         </section>
 
         <!-- ===================================================================== -->
-        <!-- PESTAÑA 3: RESÚMENES MENSUALES (ENERO A DICIEMBRE)                    -->
+        <!-- PESTAÑA 4: RESÚMENES MENSUALES (ENERO A DICIEMBRE)                    -->
         <!-- ===================================================================== -->
         <section id="panel-resumen" class="tab-panel hidden">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
@@ -640,23 +630,13 @@
                         <input type="hidden" id="asset-edit-id" value="">
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <!-- Fecha (Selector Adaptable Día / Mes / Año) -->
+                            <!-- Fecha (Calendario Nativo Restaurado) -->
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                <label for="asset-fecha" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
                                     Fecha <span class="text-red-500">*</span>
                                 </label>
-                                <input type="hidden" id="asset-fecha" required>
-                                <div class="grid grid-cols-12 gap-1">
-                                    <select id="asset-fecha-dia" aria-label="Día" onchange="syncDateSelects('asset-fecha')"
-                                        class="col-span-3 w-full rounded-xl border border-slate-300 px-1.5 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                    </select>
-                                    <select id="asset-fecha-mes" aria-label="Mes" onchange="syncDateSelects('asset-fecha')"
-                                        class="col-span-5 w-full rounded-xl border border-slate-300 px-1.5 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                    </select>
-                                    <select id="asset-fecha-anio" aria-label="Año" onchange="syncDateSelects('asset-fecha')"
-                                        class="col-span-4 w-full rounded-xl border border-slate-300 px-1.5 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                    </select>
-                                </div>
+                                <input type="date" id="asset-fecha" required
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
 
                             <!-- Tipo de Gestión (ALTA / BAJA) -->
@@ -929,26 +909,22 @@
         // Inicialización al cargar la página
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('footer-year').textContent = new Date().getFullYear();
-            
-            // Inicializar selectores de fecha adaptables
-            initDateSelectors('input-fecha');
-            initDateSelectors('asset-fecha');
 
             // Cargar datos desde localStorage
             loadFunds();
             loadMovements();
             loadAssets();
-            
+
             // Poblar selectores de fondos
             populateFundSelectors();
-            
+
             // Configurar fecha actual por defecto en los formularios
             setTodayDate();
-            
+
             // Configurar eventos de entrada (Mayúsculas y formato moneda L.)
             setupFormInputs();
             setupAssetFormInputs();
-            
+
             // Renderizar vistas iniciales
             refreshAllViews();
         });
@@ -1209,89 +1185,17 @@
         // -------------------------------------------------------------------------
         // FORMATEO DE FECHAS, MONEDA Y ENTRADAS DE FORMULARIO
         // -------------------------------------------------------------------------
-        function initDateSelectors(prefix) {
-            const diaEl = document.getElementById(`${prefix}-dia`);
-            const mesEl = document.getElementById(`${prefix}-mes`);
-            const anioEl = document.getElementById(`${prefix}-anio`);
-            if (!diaEl || !mesEl || !anioEl) return;
-
-            diaEl.innerHTML = '';
-            for (let d = 1; d <= 31; d++) {
-                const val = String(d).padStart(2, '0');
-                const opt = document.createElement('option');
-                opt.value = val;
-                opt.textContent = val;
-                diaEl.appendChild(opt);
-            }
-
-            const shortMonths = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-            mesEl.innerHTML = '';
-            shortMonths.forEach((mName, idx) => {
-                const val = String(idx + 1).padStart(2, '0');
-                const opt = document.createElement('option');
-                opt.value = val;
-                opt.textContent = mName;
-                mesEl.appendChild(opt);
-            });
-
-            const currentYear = new Date().getFullYear();
-            anioEl.innerHTML = '';
-            for (let y = currentYear - 5; y <= currentYear + 5; y++) {
-                const opt = document.createElement('option');
-                opt.value = String(y);
-                opt.textContent = String(y);
-                anioEl.appendChild(opt);
-            }
-        }
-
-        function setDateToSelectors(prefix, isoDate) {
-            const hiddenEl = document.getElementById(prefix);
-            const diaEl = document.getElementById(`${prefix}-dia`);
-            const mesEl = document.getElementById(`${prefix}-mes`);
-            const anioEl = document.getElementById(`${prefix}-anio`);
-            if (!hiddenEl) return;
-
-            const parts = (isoDate || '').split('-');
-            if (parts.length === 3 && diaEl && mesEl && anioEl) {
-                if (!Array.from(anioEl.options).some(o => o.value === parts[0])) {
-                    const opt = document.createElement('option');
-                    opt.value = parts[0];
-                    opt.textContent = parts[0];
-                    anioEl.appendChild(opt);
-                }
-                anioEl.value = parts[0];
-                mesEl.value = parts[1];
-                diaEl.value = parts[2];
-                syncDateSelects(prefix);
-            } else {
-                hiddenEl.value = isoDate;
-            }
-        }
-
-        function syncDateSelects(prefix) {
-            const hiddenEl = document.getElementById(prefix);
-            const diaEl = document.getElementById(`${prefix}-dia`);
-            const mesEl = document.getElementById(`${prefix}-mes`);
-            const anioEl = document.getElementById(`${prefix}-anio`);
-            if (!hiddenEl || !diaEl || !mesEl || !anioEl) return;
-
-            const year = parseInt(anioEl.value, 10);
-            const month = parseInt(mesEl.value, 10);
-            const maxDays = new Date(year, month, 0).getDate();
-
-            if (parseInt(diaEl.value, 10) > maxDays) {
-                diaEl.value = String(maxDays).padStart(2, '0');
-            }
-            hiddenEl.value = `${anioEl.value}-${mesEl.value}-${diaEl.value}`;
+        function getTodayISO() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         }
 
         function setTodayDate() {
-            const now = new Date();
-            const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const today = getTodayISO();
             const inputFecha = document.getElementById('input-fecha');
             const assetFecha = document.getElementById('asset-fecha');
-            if (inputFecha && !inputFecha.value) setDateToSelectors('input-fecha', today);
-            if (assetFecha && !assetFecha.value) setDateToSelectors('asset-fecha', today);
+            if (inputFecha && !inputFecha.value) inputFecha.value = today;
+            if (assetFecha && !assetFecha.value) assetFecha.value = today;
         }
 
         function formatDateDisplay(isoDate) {
@@ -1468,7 +1372,7 @@
             }
 
             document.getElementById('edit-id').value = item.id;
-            setDateToSelectors('input-fecha', item.fecha);
+            document.getElementById('input-fecha').value = item.fecha;
             document.getElementById('input-movimiento').value = item.movimiento;
             document.getElementById('input-cuenta').value = item.cuenta;
             document.getElementById('input-fondo').value = movFondo;
@@ -1509,10 +1413,8 @@
         }
 
         function resetMovementFormState() {
-            const now = new Date();
-            const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
             document.getElementById('edit-id').value = '';
-            setDateToSelectors('input-fecha', today);
+            document.getElementById('input-fecha').value = getTodayISO();
             document.getElementById('input-movimiento').value = 'INGRESO';
             document.getElementById('input-cuenta').value = 'CAJA CHICA';
             if (funds.length > 0) document.getElementById('input-fondo').value = funds[0];
@@ -1700,7 +1602,6 @@
             const selectedYear = parseInt(yearSelect.value, 10) || new Date().getFullYear();
             if (fundYearLabel) fundYearLabel.textContent = selectedYear;
 
-            // Saldos iniciales arrastrados antes del año seleccionado
             let accCaja = 0;
             let accBanco = 0;
             let accFondos = 0;
@@ -1783,7 +1684,6 @@
                 </tr>
             `;
 
-            // Tabla anual por fondo
             if (fundsBody) {
                 fundsBody.innerHTML = '';
                 const allFundNames = new Set(funds);
@@ -1875,9 +1775,6 @@
             }
         }
 
-        /**
-         * Obtiene los movimientos filtrados y ordenados para la Pestaña 3
-         */
         function getFilteredHistoryMovements() {
             const cuentaFilter = document.getElementById('filter-cuenta')?.value || 'TODAS';
             const fondoFilter = document.getElementById('filter-fondo')?.value || 'TODOS';
@@ -1897,9 +1794,6 @@
             });
         }
 
-        /**
-         * Renderiza la tabla de Historial de Movimientos (Pestaña 3)
-         */
         function renderHistory() {
             const tbody = document.getElementById('history-table-body');
             const emptyState = document.getElementById('history-empty-state');
@@ -1973,9 +1867,6 @@
             });
         }
 
-        /**
-         * Exporta el Historial de Movimientos (según los filtros activos) a PDF en la carpeta de descargas
-         */
         function exportHistoryToPDF() {
             try {
                 const filtered = getFilteredHistoryMovements();
@@ -2061,6 +1952,9 @@
             }
         }
 
+        // -------------------------------------------------------------------------
+        // CRUD DE INVENTARIO Y BIENES
+        // -------------------------------------------------------------------------
         function toggleAssetFinanceAccount() {
             const checked = document.getElementById('asset-sync-finance').checked;
             const wrapper = document.getElementById('asset-finance-account-wrapper');
@@ -2134,7 +2028,6 @@
                 };
                 assets.push(newAsset);
 
-                // Si el usuario marcó descontar de Caja o Banco al dar de alta
                 const syncFinance = document.getElementById('asset-sync-finance').checked;
                 if (syncFinance) {
                     const cuentaSeleccionada = document.getElementById('asset-finance-cuenta').value.toUpperCase();
@@ -2169,7 +2062,7 @@
             if (!item) return;
 
             document.getElementById('asset-edit-id').value = item.id;
-            setDateToSelectors('asset-fecha', item.fecha);
+            document.getElementById('asset-fecha').value = item.fecha;
             document.getElementById('asset-operacion').value = item.operacion;
             document.getElementById('asset-categoria').value = item.categoria;
             document.getElementById('asset-cantidad').value = item.cantidad || 1;
@@ -2230,10 +2123,8 @@
         }
 
         function resetAssetFormState() {
-            const now = new Date();
-            const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
             document.getElementById('asset-edit-id').value = '';
-            setDateToSelectors('asset-fecha', today);
+            document.getElementById('asset-fecha').value = getTodayISO();
             document.getElementById('asset-operacion').value = 'ALTA';
             document.getElementById('asset-categoria').value = 'EQUIPO DE OFICINA';
             document.getElementById('asset-cantidad').value = 1;
@@ -2255,7 +2146,6 @@
             const emptyState = document.getElementById('assets-empty-state');
             if (!tbody) return;
 
-            // Calcular totales generales de patrimonio
             let valorActivoTotal = 0;
             let unidadesActivas = 0;
             let valorBajaTotal = 0;
@@ -2273,7 +2163,6 @@
             document.getElementById('asset-card-cantidad').textContent = unidadesActivas;
             document.getElementById('asset-card-valor-baja').textContent = formatCurrency(valorBajaTotal);
 
-            // Filtros
             const search = (document.getElementById('asset-filter-search')?.value || '').trim().toUpperCase();
             const catFilter = document.getElementById('asset-filter-categoria')?.value || 'TODAS';
             const estFilter = document.getElementById('asset-filter-estado')?.value || 'TODOS';
@@ -2439,7 +2328,6 @@
         // -------------------------------------------------------------------------
         // RESPALDO Y RESTAURACIÓN JSON (INCLUYE MOVIMIENTOS Y BIENES)
         // -------------------------------------------------------------------------
-
         function exportBackupJSON() {
             const payload = {
                 version: 3,
@@ -2471,7 +2359,6 @@
             reader.onload = function (e) {
                 try {
                     const imported = JSON.parse(e.target.result);
-                    // Soportar tanto formato v1 (solo array de movimientos) como v2 (objeto con movements y assets)
                     const movList = Array.isArray(imported) ? imported : (Array.isArray(imported.movements) ? imported.movements : null);
                     if (!movList) {
                         throw new Error('Formato inválido');
@@ -2484,7 +2371,7 @@
 
                     movements = movList.map(item => ({
                         id: item.id || ('MOV-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6)),
-                        fecha: item.fecha || new Date().toISOString().split('T')[0],
+                        fecha: item.fecha || getTodayISO(),
                         movimiento: (item.movimiento || 'INGRESO').toUpperCase(),
                         cuenta: (item.cuenta || 'CAJA CHICA').toUpperCase(),
                         fondo: (item.fondo || 'APORTACIONES').toUpperCase(),
@@ -2493,7 +2380,6 @@
                         createdAt: item.createdAt || Date.now()
                     }));
 
-                    // Asegurar que todos los fondos de los movimientos importados existan en el catálogo
                     movements.forEach(m => {
                         if (m.fondo !== 'NINGUNO' && !funds.includes(m.fondo)) funds.push(m.fondo);
                     });
@@ -2503,7 +2389,7 @@
                     if (Array.isArray(imported.assets)) {
                         assets = imported.assets.map(a => ({
                             id: a.id || ('BIEN-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6)),
-                            fecha: a.fecha || new Date().toISOString().split('T')[0],
+                            fecha: a.fecha || getTodayISO(),
                             operacion: (a.operacion || 'ALTA').toUpperCase(),
                             categoria: (a.categoria || 'EQUIPO DE OFICINA').toUpperCase(),
                             cantidad: Number(a.cantidad) || 1,
@@ -2529,7 +2415,6 @@
         // -------------------------------------------------------------------------
         // UTILIDADES DE UI (TOASTS, MODAL DE CONFIRMACIÓN, SEGURIDAD XSS)
         // -------------------------------------------------------------------------
-
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
