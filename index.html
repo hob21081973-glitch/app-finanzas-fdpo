@@ -52,18 +52,27 @@
     <header class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 text-white shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
-                    <div class="w-11 h-11 rounded-xl bg-brand-500/20 border border-brand-400/30 flex items-center justify-center text-brand-300 shadow-inner">
-                        <i class="ph-duotone ph-wallet text-2xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl font-extrabold tracking-tight text-white">Finanzas FDPO</h1>
-                        <p class="text-xs text-brand-200 font-medium">Control de Ingresos y Egresos • Caja Chica y Bancos</p>
+                <div class="flex items-center gap-3">
+                    <label title="Haz clic aquí para cargar el logotipo de la Fundación" class="w-14 h-14 rounded-xl bg-white border border-white/30 flex items-center justify-center overflow-hidden shadow-inner shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-300 transition-all">
+                        <img id="header-logo-img" src="LOGO DE LA FDPO.jpg" alt="Logo Fundación Don Peco Ortega"
+                            class="w-full h-full object-contain p-0.5"
+                            onerror="this.classList.add('hidden'); document.getElementById('header-logo-fallback').classList.remove('hidden');">
+                        <i id="header-logo-fallback" class="hidden ph-duotone ph-wallet text-2xl text-brand-700"></i>
+                        <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                    </label>
+                    <div class="cursor-pointer" onclick="switchTab('dashboard')">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Finanzas FDPO</h1>
+                        <p class="text-xs text-brand-200 font-medium">Fundación Don Peco Ortega • Control de Caja Chica y Bancos</p>
                     </div>
                 </div>
 
-                <!-- Controles Discretos de Respaldo JSON -->
-                <div class="flex items-center gap-2 self-start sm:self-auto">
+                <!-- Controles Discretos de Logo y Respaldo JSON -->
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <label title="Cargar o actualizar el logo para el encabezado y reportes PDF" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-slate-200 border border-white/10 transition-colors cursor-pointer">
+                        <i class="ph ph-image text-sm"></i>
+                        <span>Logo PDF</span>
+                        <input type="file" id="import-logo-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                    </label>
                     <button onclick="exportBackupJSON()" title="Descargar respaldo de datos en JSON" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 text-slate-200 border border-white/10 transition-colors">
                         <i class="ph ph-download-simple text-sm"></i>
                         <span>Respaldo</span>
@@ -1158,14 +1167,14 @@
         const ASSETS_STORAGE_KEY = 'finanzas_fdpo_bienes_v1';
         const FUNDS_STORAGE_KEY = 'finanzas_fdpo_fondos_v1';
         const MATERIALS_STORAGE_KEY = 'finanzas_fdpo_materiales_v1';
+        const LOGO_STORAGE_KEY = 'finanzas_fdpo_logo_v1';
 
-        // Estado global de movimientos, bienes, fondos y materiales
+        // Estado global de movimientos, bienes, fondos, materiales y logo
         let movements = [];
         let assets = [];
         let materials = [];
         let funds = ['APORTACIONES', 'PROYECTO'];
-
-        // Nombres de los 12 meses en español
+        let customLogoDataUrl = '';
         const MONTH_NAMES = [
             'ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO',
             'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'
@@ -1176,6 +1185,7 @@
             document.getElementById('footer-year').textContent = new Date().getFullYear();
 
             // Cargar datos desde localStorage
+            loadLogo();
             loadFunds();
             loadMovements();
             loadAssets();
@@ -1314,120 +1324,109 @@
         }
 
         // -------------------------------------------------------------------------
-        // GESTIÓN DE FONDOS / ASIGNACIONES
+        // GESTIÓN DEL LOGO INSTITUCIONAL (ENCABEZADO Y REPORTES PDF)
         // -------------------------------------------------------------------------
-        function populateFundSelectors() {
-            const inputFondo = document.getElementById('input-fondo');
-            const filterFondo = document.getElementById('filter-fondo');
-            const assetFondo = document.getElementById('asset-finance-fondo');
-            const matFondo = document.getElementById('mat-fondo');
-            const matFilterFondo = document.getElementById('mat-filter-fondo');
-
-            const prevInput = inputFondo ? inputFondo.value : '';
-            const prevFilter = filterFondo ? filterFondo.value : 'TODOS';
-            const prevAsset = assetFondo ? assetFondo.value : '';
-            const prevMat = matFondo ? matFondo.value : '';
-            const prevMatFilter = matFilterFondo ? matFilterFondo.value : 'TODOS';
-
-            if (inputFondo) {
-                inputFondo.innerHTML = '';
-                funds.forEach(f => {
-                    const opt = document.createElement('option');
-                    opt.value = f;
-                    opt.textContent = f;
-                    inputFondo.appendChild(opt);
-                });
-                const optNinguno = document.createElement('option');
-                optNinguno.value = 'NINGUNO';
-                optNinguno.textContent = 'NINGUNO (EFECTIVO LIBRE)';
-                inputFondo.appendChild(optNinguno);
-
-                if (prevInput && (funds.includes(prevInput) || prevInput === 'NINGUNO')) {
-                    inputFondo.value = prevInput;
+        function loadLogo() {
+            try {
+                const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+                if (savedLogo) {
+                    customLogoDataUrl = savedLogo;
+                    applyLogoToHeader(savedLogo);
                 }
+            } catch (e) {
+                console.error('Error cargando logo:', e);
             }
-
-            if (filterFondo) {
-                filterFondo.innerHTML = '<option value="TODOS">FONDO: TODOS</option>';
-                funds.forEach(f => {
-                    const opt = document.createElement('option');
-                    opt.value = f;
-                    opt.textContent = `FONDO: ${f}`;
-                    filterFondo.appendChild(opt);
-                });
-                const optNinguno = document.createElement('option');
-                optNinguno.value = 'NINGUNO';
-                optNinguno.textContent = 'FONDO: NINGUNO (LIBRE)';
-                filterFondo.appendChild(optNinguno);
-
-                if (prevFilter) filterFondo.value = prevFilter;
-            }
-
-            if (assetFondo) {
-                assetFondo.innerHTML = '';
-                funds.forEach(f => {
-                    const opt = document.createElement('option');
-                    opt.value = f;
-                    opt.textContent = `CARGAR A FONDO: ${f}`;
-                    assetFondo.appendChild(opt);
-                });
-                const optNinguno = document.createElement('option');
-                optNinguno.value = 'NINGUNO';
-                optNinguno.textContent = 'CARGAR A: NINGUNO (EFECTIVO LIBRE)';
-                assetFondo.appendChild(optNinguno);
-
-                if (prevAsset) assetFondo.value = prevAsset;
-            }
-
-            if (matFondo) {
-                matFondo.innerHTML = '';
-                funds.forEach(f => {
-                    const opt = document.createElement('option');
-                    opt.value = f;
-                    opt.textContent = f;
-                    matFondo.appendChild(opt);
-                });
-                const optGeneral = document.createElement('option');
-                optGeneral.value = 'GENERAL';
-                optGeneral.textContent = 'GENERAL (SIN PROYECTO)';
-                matFondo.appendChild(optGeneral);
-
-                if (prevMat && (funds.includes(prevMat) || prevMat === 'GENERAL')) {
-                    matFondo.value = prevMat;
-                } else if (funds.includes('PROYECTO')) {
-                    matFondo.value = 'PROYECTO';
-                }
-            }
-
-            if (matFilterFondo) {
-                matFilterFondo.innerHTML = '<option value="TODOS">PROYECTO / FONDO: TODOS</option>';
-                funds.forEach(f => {
-                    const opt = document.createElement('option');
-                    opt.value = f;
-                    opt.textContent = `PROYECTO: ${f}`;
-                    matFilterFondo.appendChild(opt);
-                });
-                const optGeneral = document.createElement('option');
-                optGeneral.value = 'GENERAL';
-                optGeneral.textContent = 'PROYECTO: GENERAL';
-                matFilterFondo.appendChild(optGeneral);
-
-                if (prevMatFilter) matFilterFondo.value = prevMatFilter;
-            }
-
-            updateFundImpactHint();
         }
 
-        function updateFundImpactHint() {
-            const fondo = document.getElementById('input-fondo')?.value || '';
-            const cuenta = document.getElementById('input-cuenta')?.value || 'CAJA CHICA';
-            const hintText = document.getElementById('fund-impact-hint-text');
-            if (!hintText) return;
+        function applyLogoToHeader(src) {
+            const img = document.getElementById('header-logo-img');
+            const fallback = document.getElementById('header-logo-fallback');
+            if (!img) return;
+            img.src = src;
+            img.classList.remove('hidden');
+            if (fallback) fallback.classList.add('hidden');
+        }
 
-            if (fondo === 'NINGUNO') {
-                hintText.textContent = `Este movimiento afectará directamente el saldo libre de ${cuenta}.`;
-            } else {
-                hintText.textContent = `Este movimiento afectará únicamente el saldo independiente de "${fondo}" (vía ${cuenta}).`;
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                try {
+                    customLogoDataUrl = dataUrl;
+                    localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+                    applyLogoToHeader(dataUrl);
+                    showToast('Logo cargado y guardado para el encabezado y todos los PDF.', 'success');
+                } catch (err) {
+                    showToast('La imagen es muy pesada para guardarse localmente. Intenta con una más liviana.', 'error');
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        // Obtiene el logo en DataURL (desde localStorage o desde el archivo en la misma carpeta)
+        function getLogoDataUrlForPDF() {
+            return new Promise((resolve) => {
+                if (customLogoDataUrl) {
+                    resolve(customLogoDataUrl);
+                    return;
+                }
+                const img = document.getElementById('header-logo-img');
+                if (img && img.complete && img.naturalWidth > 0 && !img.classList.contains('hidden')) {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.naturalWidth;
+                        canvas.height = img.naturalHeight;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0);
+                        resolve(canvas.toDataURL('image/jpeg', 0.92));
+                        return;
+                    } catch (e) {
+                        resolve(null);
+                        return;
+                    }
+                }
+                resolve(null);
+            });
+        }
+
+        // Dibuja el encabezado institucional con el logo en cualquier PDF
+        async function addInstitutionalPDFHeader(doc, title, subtitle, rightLine1, rightLine2, bannerHeight = 26) {
+            doc.setFillColor(12, 74, 110);
+            doc.rect(0, 0, 280, bannerHeight, 'F');
+
+            const logoData = await getLogoDataUrlForPDF();
+            let textX = 14;
+
+            if (logoData) {
+                const logoSize = bannerHeight - 6;
+                doc.setFillColor(255, 255, 255);
+                doc.roundedRect(12, 3, logoSize, logoSize, 2, 2, 'F');
+                doc.addImage(logoData, 'JPEG', 13, 4, logoSize - 2, logoSize - 2);
+                textX = 12 + logoSize + 5;
+            }
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(bannerHeight >= 26 ? 16 : 14);
+            doc.text(title, textX, bannerHeight >= 26 ? 11.5 : 10.5);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(bannerHeight >= 26 ? 9.5 : 8.5);
+            doc.text(subtitle, textX, bannerHeight >= 26 ? 18.5 : 17.5);
+
+            if (rightLine1) {
+                doc.setFontSize(8.5);
+                doc.text(rightLine1, 265, bannerHeight >= 26 ? 11.5 : 10.5, { align: 'right' });
+            }
+            if (rightLine2) {
+                doc.setFontSize(8.5);
+                doc.text(rightLine2, 265, bannerHeight >= 26 ? 18.5 : 17.5, { align: 'right' });
             }
         }
 
@@ -2170,26 +2169,52 @@
                 const now = new Date();
                 const fechaGen = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
 
-                doc.setFillColor(12, 74, 110);
-                doc.rect(0, 0, 280, 24, 'F');
-                doc.setTextColor(255, 255, 255);
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(16);
-                doc.text(`FINANZAS FDPO - RESUMEN MENSUAL ${selectedYear}`, 14, 11);
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(9.5);
-                doc.text(`Saldos de Caja Chica, Bancos, Fondos y Materiales • Emitido: ${fechaGen}`, 14, 18);
+                await addInstitutionalPDFHeader(
+                    doc,
+                    `FUNDACIÓN DON PECO ORTEGA • RESUMEN MENSUAL ${selectedYear}`,
+                    `Saldos de Caja Chica, Bancos, Fondos y Materiales`,
+                    `Fecha de Emisión: ${fechaGen}`,
+                    'Moneda: Lempiras (L.)',
+                    24
+                );
 
                 doc.autoTable({
-                    html: '#summary-table',
-                    startY: 29,
-                    theme: 'grid',
-                    styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2 },
-                    headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
-                    footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold' }
-                });
+        async function exportHistoryToPDF() {
+            try {
+                const filtered = getFilteredHistoryMovements();
+                if (filtered.length === 0) {
+                    showToast('No hay movimientos para exportar con los filtros actuales.', 'info');
+                    return;
+                }
 
-                let nextY = (doc.lastAutoTable?.finalY || 120) + 8;
+                const cuentaFilter = document.getElementById('filter-cuenta')?.value || 'TODAS';
+                const fondoFilter = document.getElementById('filter-fondo')?.value || 'TODOS';
+                const tipoFilter = document.getElementById('filter-tipo')?.value || 'TODOS';
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
+
+                const now = new Date();
+                const fechaGen = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+                const todayISO = now.toISOString().split('T')[0];
+
+                let totalIngresos = 0;
+                let totalEgresos = 0;
+                filtered.forEach(m => {
+                    if (m.movimiento === 'INGRESO') totalIngresos += m.valor;
+                    else totalEgresos += m.valor;
+                });
+                const balanceNeto = totalIngresos - totalEgresos;
+
+                await addInstitutionalPDFHeader(
+                    doc,
+                    'FUNDACIÓN DON PECO ORTEGA • FINANZAS FDPO',
+                    'REPORTE DETALLADO DE HISTORIAL DE MOVIMIENTOS',
+                    `Fecha de Emisión: ${fechaGen}`,
+                    `Filtros: Cuenta (${cuentaFilter}) | Fondo (${fondoFilter}) | Tipo (${tipoFilter})`,
+                    26
+                );
+
                 doc.setTextColor(30, 41, 59);
                 doc.setFont('helvetica', 'bold');
                 doc.setFontSize(10);
@@ -2716,18 +2741,14 @@
                     else totalBaja += a.valor;
                 });
 
-                doc.setFillColor(12, 74, 110);
-                doc.rect(0, 0, 280, 26, 'F');
-                doc.setTextColor(255, 255, 255);
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(18);
-                doc.text('FINANZAS FDPO', 14, 12);
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(10);
-                doc.text('INVENTARIO GENERAL DE BIENES, EQUIPO DE OFICINA Y ACTIVOS', 14, 19);
-                doc.setFontSize(9);
-                doc.text(`Fecha de Emisión: ${fechaGen}`, 265, 12, { align: 'right' });
-                doc.text('Moneda: Lempiras (L.)', 265, 19, { align: 'right' });
+                await addInstitutionalPDFHeader(
+                    doc,
+                    'FUNDACIÓN DON PECO ORTEGA • FINANZAS FDPO',
+                    'INVENTARIO GENERAL DE BIENES, EQUIPO DE OFICINA Y ACTIVOS',
+                    `Fecha de Emisión: ${fechaGen}`,
+                    'Moneda: Lempiras (L.)',
+                    26
+                );
 
                 doc.setTextColor(30, 41, 59);
                 doc.setFont('helvetica', 'bold');
@@ -3054,18 +3075,14 @@
                 let totalValorizado = 0;
                 filtered.forEach(mat => { totalValorizado += (Number(mat.total) || 0); });
 
-                doc.setFillColor(12, 74, 110);
-                doc.rect(0, 0, 280, 26, 'F');
-                doc.setTextColor(255, 255, 255);
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(18);
-                doc.text('FINANZAS FDPO', 14, 12);
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(10);
-                doc.text('REPORTE DE INGRESOS DE MATERIAL (DONACIONES EN ESPECIE)', 14, 19);
-                doc.setFontSize(9);
-                doc.text(`Fecha de Emisión: ${fechaGen}`, 265, 12, { align: 'right' });
-                doc.text('Moneda: Lempiras (L.)', 265, 19, { align: 'right' });
+                await addInstitutionalPDFHeader(
+                    doc,
+                    'FUNDACIÓN DON PECO ORTEGA • FINANZAS FDPO',
+                    'REPORTE DE INGRESOS DE MATERIAL (DONACIONES EN ESPECIE)',
+                    `Fecha de Emisión: ${fechaGen}`,
+                    'Moneda: Lempiras (L.)',
+                    26
+                );
 
                 doc.setTextColor(30, 41, 59);
                 doc.setFont('helvetica', 'bold');
@@ -3293,4 +3310,3 @@
     </script>
 </body>
 </html>
-```
