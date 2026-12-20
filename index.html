@@ -1523,6 +1523,62 @@
             closeFundModal();
         }
 
+        function populateFundSelectors() {
+            const selects = [
+                { id: 'input-fondo', includeAll: false, includeNinguno: true },
+                { id: 'filter-fondo', includeAll: true, allLabel: 'FONDO: TODOS', includeNinguno: true },
+                { id: 'asset-finance-fondo', includeAll: false, includeNinguno: true },
+                { id: 'mat-fondo', includeAll: false, includeNinguno: false },
+                { id: 'mat-filter-fondo', includeAll: true, allLabel: 'PROYECTO / FONDO: TODOS', includeNinguno: false }
+            ];
+
+            selects.forEach(cfg => {
+                const el = document.getElementById(cfg.id);
+                if (!el) return;
+                const prev = el.value;
+                el.innerHTML = '';
+
+                if (cfg.includeAll) {
+                    const optAll = document.createElement('option');
+                    optAll.value = 'TODOS';
+                    optAll.textContent = cfg.allLabel || 'TODOS';
+                    el.appendChild(optAll);
+                }
+
+                if (cfg.includeNinguno) {
+                    const optNone = document.createElement('option');
+                    optNone.value = 'NINGUNO';
+                    optNone.textContent = 'NINGUNO (EFECTIVO LIBRE)';
+                    el.appendChild(optNone);
+                }
+
+                funds.forEach(fName => {
+                    const opt = document.createElement('option');
+                    opt.value = fName;
+                    opt.textContent = fName;
+                    el.appendChild(opt);
+                });
+
+                if (prev && Array.from(el.options).some(o => o.value === prev)) {
+                    el.value = prev;
+                } else if (el.options.length > 0) {
+                    el.selectedIndex = 0;
+                }
+            });
+        }
+
+        function updateFundImpactHint() {
+            const hintText = document.getElementById('fund-impact-hint-text');
+            if (!hintText) return;
+            const fondo = (document.getElementById('input-fondo')?.value || '').toUpperCase();
+            const cuenta = (document.getElementById('input-cuenta')?.value || 'CAJA CHICA').toUpperCase();
+            if (fondo === 'NINGUNO') {
+                hintText.textContent = `Este movimiento afectará directamente el saldo libre de ${cuenta}.`;
+            } else {
+                hintText.textContent = `Este movimiento afectará únicamente el saldo independiente del fondo "${fondo}".`;
+            }
+        }
+
         // -------------------------------------------------------------------------
         // FORMATEO DE FECHAS, MONEDA Y ENTRADAS DE FORMULARIO
         // -------------------------------------------------------------------------
@@ -2179,41 +2235,15 @@
                 );
 
                 doc.autoTable({
-        async function exportHistoryToPDF() {
-            try {
-                const filtered = getFilteredHistoryMovements();
-                if (filtered.length === 0) {
-                    showToast('No hay movimientos para exportar con los filtros actuales.', 'info');
-                    return;
-                }
-
-                const cuentaFilter = document.getElementById('filter-cuenta')?.value || 'TODAS';
-                const fondoFilter = document.getElementById('filter-fondo')?.value || 'TODOS';
-                const tipoFilter = document.getElementById('filter-tipo')?.value || 'TODOS';
-
-                const { jsPDF } = window.jspdf;
-                const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
-
-                const now = new Date();
-                const fechaGen = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-                const todayISO = now.toISOString().split('T')[0];
-
-                let totalIngresos = 0;
-                let totalEgresos = 0;
-                filtered.forEach(m => {
-                    if (m.movimiento === 'INGRESO') totalIngresos += m.valor;
-                    else totalEgresos += m.valor;
+                    html: '#summary-table',
+                    startY: 30,
+                    theme: 'grid',
+                    styles: { font: 'helvetica', fontSize: 7.5, cellPadding: 2 },
+                    headStyles: { fillColor: [30, 41, 59], textColor: [255, 255, 255], fontStyle: 'bold' },
+                    footStyles: { fillColor: [241, 245, 249], textColor: [15, 23, 42], fontStyle: 'bold' }
                 });
-                const balanceNeto = totalIngresos - totalEgresos;
 
-                await addInstitutionalPDFHeader(
-                    doc,
-                    'FUNDACIÓN DON PECO ORTEGA • FINANZAS FDPO',
-                    'REPORTE DETALLADO DE HISTORIAL DE MOVIMIENTOS',
-                    `Fecha de Emisión: ${fechaGen}`,
-                    `Filtros: Cuenta (${cuentaFilter}) | Fondo (${fondoFilter}) | Tipo (${tipoFilter})`,
-                    26
-                );
+                let nextY = (doc.lastAutoTable?.finalY || 110) + 8;
 
                 doc.setTextColor(30, 41, 59);
                 doc.setFont('helvetica', 'bold');
